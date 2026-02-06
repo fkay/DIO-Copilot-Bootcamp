@@ -1,10 +1,10 @@
-# 🌿 Calculadora de Emissão de CO2 ♻️
+# 🌿 Calculadora de Emissão de CO₂ ♻️
 
 ## Sobre o Projeto
 
 Este projeto foi desenvolvido como parte do **Bootcamp de GitHub Copilot da DIO** com o objetivo de testar e demonstrar as capacidades do **GitHub Copilot** durante o desenvolvimento com *vibe coding* no **Visual Studio Code**.
 
-O projeto implementa uma **Calculadora de Emissão de CO2** interativa que permite calcular as emissões de carbono de diferentes modalidades de transporte entre cidades brasileiras, comparar alternativas mais sustentáveis e visualizar dados sobre créditos de carbono.
+O projeto implementa uma **Calculadora de Emissão de CO₂** interativa que permite calcular as emissões de carbono de diferentes modalidades de transporte entre cidades brasileiras, comparar alternativas mais sustentáveis e visualizar dados sobre créditos de carbono.
 
 Os prompts usados nas etapas de criação estão no arquivo chat.json.
 
@@ -73,7 +73,7 @@ Os prompts usados nas etapas de criação estão no arquivo chat.json.
 
 #### `js/config.js`
 
-- **EMISSION_FACTORS**: Fatores de emissão CO2 (kg/km) por modalidade
+- **EMISSION_FACTORS**: Fatores de emissão CO₂ (kg/km) por modalidade
 - **TRANSPORT_MODALS**: Metadados de transporte (label, emoji, cor)
 - **CARBON_CREDIT**: Configurações de créditos (valor = 1000kg, preço BRL)
 - **Métodos**:
@@ -127,7 +127,7 @@ Os prompts usados nas etapas de criação estão no arquivo chat.json.
 5. **Calcular**: Clique em "Calcular Emissão"
 6. **Resultados**: Visualize:
    - Rota e distância percorrida
-   - Emissão de CO2 do transporte escolhido
+   - Emissão de CO₂ do transporte escolhido
    - Comparação com outras modalidades
    - Economia vs modalidade carro
    - Créditos de carbono gerados
@@ -141,7 +141,7 @@ Os prompts usados nas etapas de criação estão no arquivo chat.json.
 
 ## 📊 Dados de Emissão
 
-Fatores de emissão utilizados (kg CO2/km):
+Fatores de emissão utilizados (kg CO₂/km):
 
 - **Bicicleta**: 0 (zero emissão)
 - **Carro**: 0.12 (120g/km)
