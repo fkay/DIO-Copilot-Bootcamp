@@ -1,0 +1,682 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(to left, #f0fdf4, #e8f8f0);
+    min-height: 100vh;
+}
+
+/* Hidden State */
+.results--hidden,
+.comparison--hidden,
+.carbon-credits--hidden {
+    display: none;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header__title {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.header__subtitle {
+    font-size: 1.1rem;
+    opacity: 0.95;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Main Content */
+.main {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* Calculator Form */
+.calculator-form {
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+.calculator-form__fieldset {
+    margin-bottom: 2rem;
+    border: none;
+    padding: 0;
+}
+
+.calculator-form__fieldset:last-of-type {
+    margin-bottom: 2rem;
+}
+
+.calculator-form__legend {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: #27ae60;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+.calculator-form__field {
+    margin-bottom: 1.5rem;
+}
+
+.calculator-form__field--checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.calculator-form__label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+.calculator-form__label--checkbox {
+    display: inline;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.calculator-form__input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.calculator-form__input:focus {
+    outline: none;
+    border-color: #2ecc71;
+    box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.1);
+}
+
+.calculator-form__input:read-only {
+    background-color: #ecf0f1;
+    cursor: not-allowed;
+}
+
+.calculator-form__checkbox {
+    width: 1.2rem;
+    height: 1.2rem;
+    cursor: pointer;
+    accent-color: #2ecc71;
+}
+
+.calculator-form__helper {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #7f8c8d;
+}
+
+/* Modal Grid */
+.calculator-form__modal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.calculator-form__modal-option {
+    position: relative;
+}
+
+.calculator-form__radio {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.calculator-form__modal-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    border: 2px solid #bdc3c7;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+    user-select: none;
+}
+
+.calculator-form__radio:checked + .calculator-form__modal-label {
+    border-color: #2ecc71;
+    background-color: #e8f8f0;
+    box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.1);
+}
+
+.calculator-form__modal-label:hover {
+    border-color: #27ae60;
+}
+
+.calculator-form__modal-icon {
+    font-size: 2.5rem;
+}
+
+.calculator-form__modal-text {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #2c3e50;
+}
+
+/* Submit Button */
+.calculator-form__submit {
+    width: 100%;
+    padding: 1rem;
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.calculator-form__submit:hover {
+    background-color: #27ae60;
+}
+
+.calculator-form__submit:active {
+    transform: scale(0.98);
+}
+
+/* Results Section */
+.results,
+.comparison,
+.carbon-credits {
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+.results__title,
+.comparison__title,
+.carbon-credits__title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: #27ae60;
+}
+
+.results__context,
+.comparison__context,
+.carbon-credits__context {
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* Footer */
+.footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+.footer__credits {
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+/* ===========================================
+   ANIMATIONS
+   =========================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===========================================
+   RESULTS SECTION - Dynamic Content
+   =========================================== */
+
+.results,
+.comparison,
+.carbon-credits {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.results__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.results__card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.results__card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.results__card-icon {
+    font-size: 2.5rem;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.results__card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.results__card-title {
+    font-size: 0.875rem;
+    color: #7f8c8d;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.results__card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.results__card-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.results__card-footer {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    margin-top: 0.25rem;
+}
+
+.results__card-arrow {
+    color: #27ae60;
+    font-weight: bold;
+    margin: 0 0.25rem;
+}
+
+/* Route Card Special Style - Spans 2 columns */
+.results__card--route {
+    grid-column: 1 / -1;
+}
+
+/* Emission Card Special Style */
+.results__card--emission {
+    background: linear-gradient(135deg, #ececea, #e4e2df);
+    border-top: 3px solid #a19e96;
+}
+
+/* Modal Card Special Style */
+.results__card--modal {
+    background: linear-gradient(135deg, #e3f2fd, #f5f5f5);
+    border-top: 3px solid #3498db;
+}
+
+/* Comparison Card Special Style */
+.results__card--comparison {
+    background: linear-gradient(135deg, #f0fdf4, #e8f8f0);
+    border-top: 3px solid #27ae60;
+}
+
+/* Savings Card Special Style */
+.results__card--savings {
+    background: linear-gradient(135deg, #fff5e6, #fffaf0);
+    border-top: 3px solid #f39c12;
+}
+
+/* ===========================================
+   COMPARISON SECTION - Modal Comparison
+   =========================================== */
+
+.comparison__list {
+    margin-bottom: 1.5rem;
+}
+
+.comparison__item {
+    background: white;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 2px solid #ecf0f1;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.comparison__item:hover {
+    border-color: #bdc3c7;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.comparison__item--selected {
+    border-color: #2ecc71;
+    background-color: rgba(46, 204, 113, 0.05);
+    box-shadow: 0 4px 12px rgba(46, 204, 113, 0.15);
+}
+
+.comparison__item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.comparison__item-modal {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.comparison__item-icon {
+    font-size: 1.5rem;
+}
+
+.comparison__item-label {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.comparison__item-badge {
+    background-color: #2ecc71;
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    height: 24px;
+    display: flex;
+    align-items: center;
+}
+
+.comparison__item-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.comparison__item-emission {
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: #2c3e50;
+}
+
+.comparison__item-percentage {
+    font-size: 0.875rem;
+    color: #7f8c8d;
+}
+
+.comparison__item-bar-container {
+    width: 100%;
+    height: 12px;
+    background-color: #ecf0f1;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.comparison__item-bar {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.5s ease;
+}
+
+.comparison__tip {
+    background-color: #e3f2fd;
+    border-left: 4px solid #2196f3;
+    padding: 1.25rem;
+    border-radius: 8px;
+    margin-top: 1.5rem;
+}
+
+.comparison__tip-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1565c0;
+    margin-bottom: 0.5rem;
+}
+
+.comparison__tip-text {
+    font-size: 0.95rem;
+    color: #0d47a1;
+    line-height: 1.6;
+}
+
+/* ===========================================
+   CARBON CREDITS SECTION - Credits & Pricing
+   =========================================== */
+
+.carbon-credits__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.carbon-credits__card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.carbon-credits__card-title {
+    font-size: 0.875rem;
+    color: #7f8c8d;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.75rem;
+}
+
+.carbon-credits__card-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #27ae60;
+    margin: 0.5rem 0;
+}
+
+.carbon-credits__card-helper {
+    font-size: 0.875rem;
+    color: #7f8c8d;
+    margin-top: 0.5rem;
+}
+
+.carbon-credits__card-range {
+    font-size: 0.95rem;
+    color: #7f8c8d;
+    margin-top: 0.5rem;
+}
+
+.carbon-credits__info {
+    border: 2px dashed #2196f3;
+    background-color: #e3f2fd;
+    padding: 1.25rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.carbon-credits__info-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1565c0;
+    margin-bottom: 0.75rem;
+}
+
+.carbon-credits__info-text {
+    font-size: 0.95rem;
+    color: #0d47a1;
+    line-height: 1.6;
+}
+
+.carbon-credits__info strong {
+    font-weight: 700;
+    color: #1565c0;
+}
+
+.carbon-credits__button {
+    width: 100%;
+    padding: 1rem;
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.carbon-credits__button:hover:not(:disabled) {
+    background-color: #27ae60;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+}
+
+.carbon-credits__button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Loading Spinner */
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top: 3px solid white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-right: 0.5rem;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ===========================================
+   RESPONSIVE DESIGN
+   =========================================== */
+
+@media (max-width: 768px) {
+    .header__title {
+        font-size: 1.8rem;
+    }
+
+    .header__subtitle {
+        font-size: 1rem;
+    }
+
+    .calculator-form {
+        padding: 1.5rem;
+    }
+
+    .calculator-form__modal-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+
+    .calculator-form__modal-icon {
+        font-size: 2rem;
+    }
+
+    .calculator-form__modal-text {
+        font-size: 0.9rem;
+    }
+
+    /* Results responsive */
+    .results__grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .results__card {
+        padding: 1rem;
+    }
+
+    .results__card-icon {
+        font-size: 2rem;
+    }
+
+    .results__card-value {
+        font-size: 1.25rem;
+    }
+
+    .results__card-title {
+        font-size: 0.8rem;
+    }
+
+    /* Comparison responsive */
+    .comparison__item {
+        padding: 0.75rem;
+    }
+
+    .comparison__item-label {
+        font-size: 0.95rem;
+    }
+
+    /* Carbon credits responsive */
+    .carbon-credits__grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .carbon-credits__card-value {
+        font-size: 2rem;
+    }
+
+    .carbon-credits__info {
+        padding: 1rem;
+    }
+
+    .carbon-credits__button {
+        padding: 0.75rem;
+        font-size: 0.95rem;
+    }
+}
